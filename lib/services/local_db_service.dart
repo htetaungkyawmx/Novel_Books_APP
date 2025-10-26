@@ -28,8 +28,7 @@ class LocalDbService {
 
   static Future<List<Story>> _loadDefaultStories() async {
     try {
-      final String jsonString =
-      await rootBundle.loadString('data/stories.json');
+      final String jsonString = await rootBundle.loadString('assets/data/stories.json');
       final List<dynamic> jsonList = json.decode(jsonString);
       return jsonList.map((json) => Story.fromJson(json)).toList();
     } catch (e) {
@@ -42,8 +41,7 @@ class LocalDbService {
     final prefs = await SharedPreferences.getInstance();
 
     // Filter out default stories (those without user modifications)
-    final userStories = stories.where((story) =>
-    !story.id.startsWith('default_')).toList();
+    final userStories = stories.where((story) => !story.id.startsWith('default_')).toList();
 
     final String storiesJson = json.encode(
       userStories.map((story) => story.toJson()).toList(),
